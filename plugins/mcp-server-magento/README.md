@@ -1,63 +1,38 @@
-# miniOrange Magento MCP
+# MCP Server for Magento
 
-Cursor plugin that connects the IDE to [miniOrange Magento MCP](https://plugins.miniorange.com/magento-mcp-server).
+Connect your Magento store to Cursor via the miniOrange MCP gateway. Cursor
+can use the tools exposed by the miniOrange MCP Server extension for Magento
+to perform actions on your Magento store directly from an AI-assisted workflow.
 
-This repo is the Cursor-side wrapper only. It does not include Magento or server source. After install, Cursor connects to the hosted MCP at `https://magento.miniorange.com/mcp` over OAuth.
+## What's included
 
-## What you can do
+- `mcp.json`: registers the `magento` MCP server, pointed at the miniOrange
+  gateway (`https://magento.miniorange.com/mcp`).
 
-Ask Cursor about live Magento 2 / Adobe Commerce store data, for example:
+## Privacy & terms
 
-- Product catalog and inventory
-- Orders, invoices, and shipments
-- Customers and store operations
+- Privacy policy: <https://plugins.miniorange.com/privacy-policy-for-security-mcp-server>
+- Terms of service: <https://www.miniorange.com/terms-and-policies/terms-of-service>
 
-What the agent can do is scoped by the Magento permissions granted during OAuth.
+The gateway only processes the Magento data needed to fulfill the specific
+tool/action requested by the agent (e.g., reading an order or updating a product) and
+does not sell or share that data with third parties.
 
 ## Requirements
 
-- Cursor with plugin support
-- Access to miniOrange Magento MCP (hosted sandbox or a store with the [Magento MCP Server](https://plugins.miniorange.com/magento-mcp-server) extension)
+- A Magento 2 / Adobe Commerce store with the miniOrange MCP Server extension
+  installed and connected to the gateway.
 
-## What's inside
+## Authentication
 
-| Path | Role |
-|---|---|
-| `.cursor-plugin/plugin.json` | Cursor Plugin manifest |
-| `mcp.json` | Remote MCP: `https://magento.miniorange.com/mcp` |
-| `assets/logo.svg` | Marketplace logo |
+The gateway authenticates using OAuth 2.1 with Dynamic Client Registration
+(DCR) — no API key or bearer token needs to be configured in `mcp.json`. On
+first connection, Cursor will discover the gateway's OAuth metadata, register
+itself as a client automatically, and prompt you to sign in and authorize
+access to your Magento store in the browser.
 
-## Install
+## Usage
 
-**Marketplace (after listing):** Customize → Plugins → install **miniOrange Magento MCP**. Complete OAuth when Cursor prompts.
-
-**Local test (before submit):**
-
-1. Copy this folder to `~/.cursor/plugins/local/miniorange-magento`  
-   On Windows: `%USERPROFILE%\.cursor\plugins\local\miniorange-magento`
-2. Confirm `.cursor-plugin/plugin.json` is at that folder root
-3. Reload Cursor (**Developer: Reload Window**)
-4. Open Customize and confirm the MCP server is listed
-5. Sign in when Cursor starts OAuth
-
-## How it works
-
-```text
-Cursor → mcp.json → https://magento.miniorange.com/mcp → Magento MCP tools
-```
-
-OAuth is handled by Cursor against the hosted server. Desktop uses `http://localhost:8787/callback`. Cursor Agents use `https://www.cursor.com/agents/mcp/oauth/callback`.
-
-## Marketplace
-
-This is a **Cursor Plugin** (manifest at `.cursor-plugin/plugin.json`), not an Agent Plugin. For Cursor Marketplace the GitHub repository must be **public** and open source (MIT). Submit the repo URL at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish).
-
-## License
-
-MIT. Hosted Magento MCP remains a miniOrange product.
-
-## Links
-
-- Product: https://plugins.miniorange.com/magento-mcp-server
-- Cursor plugins: https://cursor.com/docs/plugins
-- Cursor plugin format: https://cursor.com/docs/reference/plugins
+Once authorized, Cursor will connect to the `magento` MCP server and expose
+the tools your Magento store publishes (for example: managing orders,
+products, customers, or inventory) as tools the agent can call during a chat.
